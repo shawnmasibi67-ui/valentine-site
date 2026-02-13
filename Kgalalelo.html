@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-image: url("Best.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 60px;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 10px black;
+        }
+
+        #message {
+            font-size: 28px;
+            margin-top: 20px;
+            max-width: 700px;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        button {
+            padding: 18px 40px;
+            font-size: 24px;
+            margin: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff2e63;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #444;
+            color: white;
+        }
+
+        /* Balloon */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            border-radius: 50%;
+            animation: floatUp 6s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        /* Shake animation */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-6px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Slideshow */
+        #slideshow {
+            margin-top: 30px;
+            display: none;
+        }
+
+        #slideshow img {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px black;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="question">
+    Kgalalelo Ringane, will you be my Valentine? ❤️
+</h1>
+
+<div>
+    <button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
+    <button id="noBtn" onclick="invalidChoice()">No 😢</button>
+</div>
+
+<p id="message"></p>
+
+<div id="slideshow">
+    <img id="slideImage" src="SHawn.jpeg">
+</div>
+
+<script>
+
+let images = ["SHawn.jpeg", "That.jpeg"];  // Make sure names match your real files
+let currentIndex = 0;
+let slideshowInterval;
+
+function sayYes() {
+    document.getElementById("question").innerText = 
+        "You just made me the happiest person alive ❤️";
+
+    document.getElementById("message").innerText =
+        "I love you more than anything in the world and I hope I get to grow old with you.";
+
+    releaseBalloons();
+
+    setTimeout(() => {
+        startSlideshow();
+    }, 2000);
+}
+
+function invalidChoice() {
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.style.backgroundColor = "red";
+    noBtn.style.boxShadow = "0 0 20px red";
+    noBtn.innerText = "⚠ HAIBO INVALID OPTION, WHY NO MARA ⚠";
+    noBtn.style.animation = "shake 0.4s";
+
+    setTimeout(() => {
+        noBtn.style.animation = "";
+    }, 400);
+
+    // Reset back after 2 seconds
+    setTimeout(() => {
+        noBtn.style.backgroundColor = "#444";
+        noBtn.style.boxShadow = "none";
+        noBtn.innerText = "No 😢";
+    }, 2000);
+}
+
+function releaseBalloons() {
+    for (let i = 0; i < 25; i++) {
+        let balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+
+        balloon.style.left = Math.random() * window.innerWidth + "px";
+
+        const colors = ["#ff4d6d", "#ff99c8", "#c77dff", "#ff85a1", "#f72585"];
+        balloon.style.backgroundColor = 
+            colors[Math.floor(Math.random() * colors.length)];
+
+        let size = Math.random() * 40 + 30;
+        balloon.style.width = size + "px";
+        balloon.style.height = size * 1.4 + "px";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+            balloon.remove();
+        }, 6000);
+    }
+}
+
+function startSlideshow() {
+    document.getElementById("slideshow").style.display = "block";
+
+    slideshowInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        document.getElementById("slideImage").src = images[currentIndex];
+    }, 3000);
+}
+
+</script>
+
+</body>
+</html>
